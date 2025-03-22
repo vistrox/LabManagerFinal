@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='/LabManager_pj/Login/styleLogin.css') }}" />
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Tac+One&display=swap'); 
+    @import url('https://fonts.googleapis.com/css2?family=Tilt+Warp&display=swap');
+    a,
+    button,
+    input,
+    select,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        border: none;
+        text-decoration: none;
+        background: none;
+
+        -webkit-font-smoothing: antialiased;
+    }
+
+    menu,
+    ol,
+    ul {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .button-login {
+        font-size: 2.0em; /* Adjust the font size as needed */
+        color: white;
+    }
+    /* Style for placeholder text */
+    ::placeholder {
+        font-size: 1.0em; /* Adjust the font size as needed */
+        font-family: "Tilt Warp", serif;
+    }
+    /* Style for input text */
+    .form-control {
+        font-size: 1.8em; /* Adjust the font size as needed */
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<header class="header">
+    <nav>
+        <div class="nav__bar">
+            <div class="logo">
+                <div class="lab-manager">Lab Manager</div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<form method="POST">
+    <div class="login-frame">
+        <h2 class="please-login">Please Login</h2>
+        <p for="email" class="email-address">Email Address</p>
+        <input 
+            type="email" 
+            class="form-control email-box" 
+            id="email" 
+            name="email" 
+            placeholder="Enter email"
+            pattern="[a-zA-Z0-9._%+-]+@kkumail\.com$"
+            title="Please enter an email address ending with @kkumail.com"
+            required
+        />
+        <p for="password" class="password">Password</p>
+        <input type="password" class="form-control password-box" id="password" name="password" placeholder="Enter password" />
+        <br/>
+        <div class="auth-links">
+            <a href="{{ url_for('auth.sign_up') }}" class="signup-text">Don't have an account? Sign Up</a>
+            <button type="submit" class="btn btn-primary button-login">Login</button>
+            </br><br/>
+        </div>
+    </div>
+</form>
+{% endblock %}
